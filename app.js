@@ -2301,41 +2301,67 @@
               : "";
             // Ressources Toulouse
             const tlsHtml = f.toulouseItems && f.toulouseItems.length > 0
-              ? f.toulouseItems.map(item => `
-                <div class="flex items-center gap-2 mt-1">
-                  ${item.pdf ? `
-                    <a href="${escapeHtml(item.pdf)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-[10px] font-bold transition">
-                      <i data-lucide="file-text" class="w-3 h-3"></i>
-                      <span>PDF Toulouse</span>
-                    </a>
-                  ` : ""}
-                  ${item.video ? `
-                    <button type="button" onclick='openVideoModal(${jsAttr(item.video)}, ${jsAttr(item.titre)}, "Académie de Toulouse", ${jsAttr(item.video)})' class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 text-[10px] font-bold transition cursor-pointer">
-                      <i data-lucide="play" class="w-3 h-3"></i>
-                      <span>Vidéo Toulouse</span>
-                    </button>
-                  ` : ""}
+              ? `
+                <div class="space-y-2.5 mt-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                    <span>Académie de Toulouse</span>
+                  </h3>
+                  <div class="space-y-2">
+                    ${f.toulouseItems.map(item => `
+                      <div class="p-3 rounded-xl tech-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <span class="text-sm font-semibold ink-main">${escapeHtml(item.titre)}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                          ${item.pdf ? `
+                            <a href="${escapeHtml(item.pdf)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-[10px] font-bold transition">
+                              <i data-lucide="file-text" class="w-3 h-3"></i>
+                              <span>PDF Toulouse</span>
+                            </a>
+                          ` : ""}
+                          ${item.video ? `
+                            <button type="button" onclick='openVideoModal(${jsAttr(item.video)}, ${jsAttr(item.titre)}, "Académie de Toulouse", ${jsAttr(item.video)})' class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 text-[10px] font-bold transition cursor-pointer">
+                              <i data-lucide="play" class="w-3 h-3"></i>
+                              <span>Vidéo Toulouse</span>
+                            </button>
+                          ` : ""}
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
                 </div>
-              `).join("")
+              `
               : "";
             // Ressources Bordeaux
             const bdxHtml = f.bordeaux && f.bordeaux.length > 0
-              ? f.bordeaux.map(b => `
-                <div class="flex items-center gap-2 mt-1">
-                  ${b.pdf ? `
-                    <a href="${escapeHtml(b.pdf)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-[10px] font-bold transition">
-                      <i data-lucide="file-text" class="w-3 h-3"></i>
-                      <span>PDF Bordeaux</span>
-                    </a>
-                  ` : ""}
-                  ${b.video ? `
-                    <button type="button" onclick='openVideoModal(${jsAttr(b.video)}, ${jsAttr(b.titre)}, "Académie de Bordeaux", ${jsAttr(b.video_page || b.video)})' class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold transition cursor-pointer" title="Lire la capsule vidéo Bordeaux">
-                      <i data-lucide="play" class="w-3 h-3"></i>
-                      <span>${b.duree ? `Vidéo (${escapeHtml(b.duree)})` : "Vidéo Bordeaux"}</span>
-                    </button>
-                  ` : ""}
+              ? `
+                <div class="space-y-2.5 mt-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                    <span>Académie de Bordeaux</span>
+                  </h3>
+                  <div class="space-y-2">
+                    ${f.bordeaux.map(b => `
+                      <div class="p-3 rounded-xl tech-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <span class="text-sm font-semibold ink-main">${escapeHtml(b.titre)}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                          ${b.pdf ? `
+                            <a href="${escapeHtml(b.pdf)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-[10px] font-bold transition">
+                              <i data-lucide="file-text" class="w-3 h-3"></i>
+                              <span>PDF Bordeaux</span>
+                            </a>
+                          ` : ""}
+                          ${b.video ? `
+                            <button type="button" onclick='openVideoModal(${jsAttr(b.video)}, ${jsAttr(b.titre)}, "Académie de Bordeaux", ${jsAttr(b.video_page || b.video)})' class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold transition cursor-pointer" title="Lire la capsule vidéo Bordeaux">
+                              <i data-lucide="play" class="w-3 h-3"></i>
+                              <span>${b.duree ? `Vidéo (${escapeHtml(b.duree)})` : "Vidéo Bordeaux"}</span>
+                            </button>
+                          ` : ""}
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
                 </div>
-              `).join("")
+              `
               : "";
             // Activités
             const actHtml = f.activites && f.activites.length > 0
