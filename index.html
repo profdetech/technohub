@@ -67,6 +67,15 @@
             <i data-lucide="graduation-cap" class="w-4 h-4"></i>
             <span>Annales DNB</span>
           </button>
+          <button
+            type="button"
+            id="nav-tab-contact"
+            onclick="switchMainTab('contact')"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ink-secondary hover:ink-main"
+          >
+            <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+            <span>Contact</span>
+          </button>
         </nav>
 
         <!-- Actions rapides : Sources, Contribuer, Actualiser, Thème Sombre/Clair -->
@@ -135,29 +144,8 @@
   <!-- ======================================================================= -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
 
-    <!-- Bandeau d'alerte erreur réseau (caché par défaut) -->
-    <div id="api-error-banner" class="hidden rounded-2xl bg-rose-500/10 border border-rose-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-start gap-3">
-        <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
-        <div class="space-y-0.5">
-          <p class="text-sm font-bold text-rose-300">Synchronisation des données interrompue</p>
-          <p id="api-error-message" class="text-xs text-rose-200/80"></p>
-        </div>
-      </div>
-      <button
-        type="button"
-        onclick="syncData(true)"
-        class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer shrink-0 self-start sm:self-center"
-      >
-        Réessayer
-      </button>
-    </div>
-
-    <!-- Panneau de diagnostic API (affiché uniquement si ?debug=1 est présent dans l'URL) -->
-    <div id="api-debug-panel" class="hidden rounded-2xl tech-card border border-cyan-500/40 p-4 space-y-2 text-xs"></div>
-
     <!-- Bandeau HUD des compteurs en temps réel -->
-    <section aria-label="Statistiques du portail" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+    <section aria-label="Statistiques du portail" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-3 gap-y-1">
       <div class="tech-card rounded-2xl p-3.5 flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
           <i data-lucide="book-open" class="w-4 h-4"></i>
@@ -208,6 +196,27 @@
         </div>
       </div>
     </section>
+
+    <!-- Bandeau d'alerte erreur réseau (caché par défaut) -->
+    <div id="api-error-banner" class="hidden rounded-2xl bg-rose-500/10 border border-rose-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
+        <div class="space-y-0.5">
+          <p class="text-sm font-bold text-rose-300">Synchronisation des données interrompue</p>
+          <p id="api-error-message" class="text-xs text-rose-200/80"></p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="syncData(true)"
+        class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer shrink-0 self-start sm:self-center"
+      >
+        Réessayer
+      </button>
+    </div>
+
+    <!-- Panneau de diagnostic API (affiché uniquement si ?debug=1 est présent dans l'URL) -->
+    <div id="api-debug-panel" class="hidden rounded-2xl tech-card border border-cyan-500/40 p-4 space-y-2 text-xs"></div>
 
     <!-- ===================================================================== -->
     <!-- VUE 1 : FICHES DE CONNAISSANCES                                       -->
@@ -421,7 +430,254 @@
       <div id="dnb-grid-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
     </section>
 
-  </main>
+  <!-- ======================================================================= -->
+<!-- VUE : CONTACT & COLLABORATION                                           -->
+<!-- ======================================================================= -->
+<section
+  id="view-contact"
+  class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex-1 space-y-8"
+>
+
+  <!-- En-tête éditorial -->
+  <section class="text-center max-w-3xl mx-auto space-y-3">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-400 text-xs font-bold">
+      <i data-lucide="users" class="w-3.5 h-3.5"></i>
+      <span>Projet ouvert &amp; collaboratif entre enseignants</span>
+    </div>
+    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight ink-main leading-tight">
+      Participer et faire évoluer <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">TechnoHub</span>
+    </h1>
+    <p class="text-sm sm:text-base ink-secondary leading-relaxed">
+      Le portail de fiches de connaissances de Technologie Cycle 4 (BO 2024) et d'annales du DNB s'enrichit grâce au partage entre collègues. Copiez simplement le modèle de message ci-contre pour nous écrire !
+    </p>
+  </section>
+
+  <!-- Grille principale : Colonne Infos (5 cols) + Colonne Modèle prêt à copier-coller (7 cols) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Colonne gauche : origine du projet & comment contribuer -->
+    <aside class="lg:col-span-5 space-y-5">
+
+      <!-- Carte Inspiration / Remerciement M. Ruffinatto -->
+      <div class="tech-card rounded-2xl p-5 border-l-4 border-l-amber-400 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+            <i data-lucide="lightbulb" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Genèse du projet</span>
+            <h2 class="text-base font-bold ink-main leading-snug">L'idée originale</h2>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm ink-secondary leading-relaxed">
+          TechnoHub a été conçu d'après l'idée originale de mon collègue et ami professeur d'Histoire-Géographie, <strong class="ink-main">M. Ruffinatto</strong>, créateur de la plateforme dédiée aux sujets du DNB.
+        </p>
+        <a
+          href="https://ruffinatto.fr/dnb/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-bold transition"
+        >
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span>Découvrir ruffinatto.fr/dnb</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Carte Comment participer ? -->
+      <div class="tech-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Contribution</span>
+            <h2 class="text-base font-bold ink-main leading-snug">Comment participer ?</h2>
+          </div>
+        </div>
+
+        <ul class="space-y-3 text-xs sm:text-sm ink-secondary">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="database" class="w-3.5 h-3.5"></i>
+            </span>
+            <span>
+              <strong class="ink-main">Collaborer sur la base de données</strong> : obtenir un accès <em>commentateur</em> sur le tableur Google Sheets pour suggérer des ajouts ou améliorations.
+            </span>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="link-2-off" class="w-3.5 h-3.5"></i>
+            </span>
+            <span>
+              <strong class="ink-main">Signaler un lien manquant ou cassé</strong> : une fiche PDF, une capsule vidéo ou un sujet DNB inaccessible.
+            </span>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+            </span>
+            <span>
+              <strong class="ink-main">Enrichir les annales DNB</strong> : partager des corrigés, des barèmes officiels ou des annexes manquantes.
+            </span>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+            </span>
+            <span>
+              <strong class="ink-main">Proposer de nouvelles ressources</strong> : sites pédagogiques, activités interactives, exercices, quiz ou séquences.
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Carte Liens du portail -->
+      <div class="tech-card rounded-2xl p-5 space-y-2.5">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider ink-muted">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span>Liens du portail</span>
+        </div>
+
+        <a
+          href="https://www.profdetech.fr/technohub"
+          class="flex items-center justify-between gap-2 p-2.5 rounded-xl tech-subtle hover:border-cyan-400/40 transition group"
+        >
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider ink-muted">Application TechnoHub</div>
+            <div class="font-mono-tech text-xs text-cyan-400 group-hover:text-cyan-300 truncate">https://www.profdetech.fr/technohub</div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+        </a>
+
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl tech-subtle">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider ink-muted">Page Contact</div>
+            <a
+              href="https://www.profdetech.fr/technohub/contact"
+              class="font-mono-tech text-xs text-cyan-400 hover:text-cyan-300 truncate block"
+            >
+              https://www.profdetech.fr/technohub/contact
+            </a>
+          </div>
+          <button
+            type="button"
+            onclick="copyToClipboard('https://www.profdetech.fr/technohub/contact', 'Lien de la page Contact copié !')"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/30 text-[10px] font-bold transition cursor-pointer shrink-0"
+            title="Copier le lien de la page Contact"
+          >
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span>Copier</span>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Colonne droite : corps de message prêt à copier-coller -->
+    <section class="lg:col-span-7 tech-card rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="border-b border-slate-700/30 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold ink-main">Message prêt à copier-coller</h2>
+          <p class="text-xs ink-muted mt-0.5">
+            Copiez l'adresse et le modèle ci-dessous dans votre messagerie (académique, Gmail, etc.).
+          </p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-[11px] font-bold">
+          Simple &amp; direct
+        </span>
+      </div>
+
+      <!-- Lignes Destinataire & Objet avec copie rapide -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-3 rounded-xl tech-subtle flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider ink-muted">Destinataire</div>
+            <a
+              href="mailto:technohub@profdetech.fr"
+              class="font-mono-tech text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 truncate block"
+            >
+              technohub@profdetech.fr
+            </a>
+          </div>
+          <button
+            type="button"
+            onclick="copyToClipboard('technohub@profdetech.fr', 'Adresse technohub@profdetech.fr copiée !')"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/30 text-[11px] font-bold transition cursor-pointer shrink-0"
+            title="Copier l'adresse e-mail"
+          >
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span>Copier</span>
+          </button>
+        </div>
+
+        <div class="p-3 rounded-xl tech-subtle flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider ink-muted">Objet suggéré</div>
+            <div class="font-mono-tech text-xs sm:text-sm font-semibold ink-main truncate">
+              [TechnoHub] Contact / Collaboration
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="copyToClipboard('[TechnoHub] Contact / Collaboration', 'Objet du mail copié !')"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/30 text-[11px] font-bold transition cursor-pointer shrink-0"
+            title="Copier l'objet"
+          >
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span>Copier</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Zone du corps de message (éditable avant copie si souhaité) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="message-template" class="text-xs font-bold uppercase tracking-wider ink-muted">
+            Corps du message (modifiable avant copie)
+          </label>
+          <button
+            type="button"
+            onclick="resetTemplate()"
+            class="inline-flex items-center gap-1 text-[11px] font-semibold ink-muted hover:text-cyan-400 transition cursor-pointer"
+            title="Rétablir le modèle d'origine"
+          >
+            <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+            <span>Rétablir le modèle</span>
+          </button>
+        </div>
+
+        <textarea
+          id="message-template"
+          rows="17"
+          spellcheck="true"
+          class="w-full p-4 rounded-xl tech-input font-mono-tech text-xs sm:text-[13px] leading-relaxed resize-y"
+        ></textarea>
+      </div>
+
+      <!-- Bouton d'action principal -->
+      <div class="pt-1">
+        <button
+          type="button"
+          id="btn-copy-body"
+          onclick="copyMessageTemplate()"
+          class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-sm font-bold shadow-lg shadow-cyan-500/20 transition cursor-pointer"
+        >
+          <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
+          <span id="btn-copy-body-label">Copier le corps du message</span>
+        </button>
+      </div>
+
+      <p class="text-[11px] ink-muted leading-relaxed">
+        Vos coordonnées servent uniquement à vérifier votre appartenance à l'Éducation nationale, à vous répondre et, si vous le souhaitez, à vous ouvrir un accès <em>commentateur</em> sur le Google Sheets collaboratif de TechnoHub.
+      </p>
+    </section>
+  </div>
+</section>
+</main>
 
   <!-- ======================================================================= -->
   <!-- PIED DE PAGE                                                            -->
@@ -634,7 +890,20 @@
   <!-- LOGIQUE APPLICATIVE (GITHUB JSON ULTRA-RAPIDE + SECOURS APPS SCRIPT)    -->
   <!-- ======================================================================= -->
 
+  <!-- TOAST DE NOTIFICATION -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 border border-cyan-500/40 text-slate-100 shadow-2xl text-xs font-semibold flex items-center gap-2.5 max-w-sm"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-text">Copié dans le presse-papiers.</span>
+  </div>
+
   <script src="app.js"></script>
 
 </body>
 </html>
+
+

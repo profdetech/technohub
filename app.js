@@ -1203,20 +1203,33 @@
       appState.activeTab = tab;
       const viewFiches = document.getElementById("view-fiches");
       const viewDnb = document.getElementById("view-dnb");
+      const viewContact = document.getElementById("view-contact");
       const btnFiches = document.getElementById("nav-tab-fiches");
       const btnDnb = document.getElementById("nav-tab-dnb");
+      const btnContact = document.getElementById("nav-tab-contact");
       const activeClasses = "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm";
       const inactiveClasses = "ink-secondary hover:ink-main";
       if (tab === "fiches") {
         viewFiches.classList.remove("hidden");
         viewDnb.classList.add("hidden");
-        btnFiches.className = `flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${activeClasses}`;
-        btnDnb.className = `flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${inactiveClasses}`;
-      } else {
+        viewContact.classList.add("hidden");
+        btnFiches.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm";
+        btnDnb.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ink-secondary hover:ink-main";
+        btnContact.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ink-secondary hover:ink-main";
+      } else if (tab === "dnb") {
         viewFiches.classList.add("hidden");
         viewDnb.classList.remove("hidden");
-        btnDnb.className = `flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${activeClasses}`;
-        btnFiches.className = `flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${inactiveClasses}`;
+        viewContact.classList.add("hidden");
+        btnDnb.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm";
+        btnFiches.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ink-secondary hover:ink-main";
+        btnContact.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ink-secondary hover:ink-main";
+      } else {
+        viewFiches.classList.add("hidden");
+        viewDnb.classList.add("hidden");
+        viewContact.classList.remove("hidden");
+        btnContact.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm";
+        btnFiches.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ink-secondary hover:ink-main";
+        btnDnb.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ink-secondary hover:ink-main";
       }
       refreshIcons();
     }
@@ -1238,6 +1251,96 @@
         if (label) label.textContent = "Sombre";
       }
     }
+
+    // =======================================================================
+    // Fonctions Contact & Collaboration (réutilisent les helpers existants)
+    // =======================================================================
+    let toastTimeout = null;
+    let btnFeedbackTimeout = null;
+
+    const DEFAULT_MESSAGE_TEMPLATE = [
+      "Bonjour,",
+      "",
+      "Je vous contacte au sujet du portail TechnoHub (https://www.profdetech.fr/technohub).",
+      "",
+      "• Nom / Prénom : ",
+      "• Professeur de Technologie / STI : Oui / Non",
+      "• Adresse académique (pour vérifier que vous faites partie de l'Éducation nationale) : ",
+      "• Académie / Localisation : ",
+      "• Adresse Gmail (si souhait d'accès commentateur sur la base Google Sheets) : ",
+      "",
+      "Objet de mon message (conservez ce qui vous concerne) :",
+      "- Collaborer sur la base de données (accès commentateur)",
+      "- Signaler un lien manquant ou cassé",
+      "- Partager des corrigés, barèmes ou annexes DNB",
+      "- Proposer de nouvelles ressources (sites, activités, exercices...)",
+      "",
+      "Précisions ou liens à partager :",
+      "[Écrivez votre message ou collez vos liens ici]",
+      "",
+      "Bien cordialement,"
+    ].join("\n");
+
+    function showToast(message) {
+      const banner = document.getElementById("toast-banner");
+      const text = document.getElementById("toast-text");
+      if (!banner || !text) return;
+      text.textContent = message;
+      banner.classList.remove("hidden");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.add("hidden"), 3200);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.setAttribute("readonly", "");
+        tempArea.style.position = "fixed";
+        tempArea.style.left = "-9999px";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        showToast(successMsg);
+      } catch (err) {
+        console.error("Erreur lors de la copie :", err);
+      }
+    }
+
+    function copyToClipboard(text, successMsg = "Copié dans le presse-papiers !") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function copyMessageTemplate() {
+      const textarea = document.getElementById("message-template");
+      const content = textarea ? textarea.value : DEFAULT_MESSAGE_TEMPLATE;
+      copyToClipboard(content, "Corps du message copié ! Collez-le dans votre messagerie.");
+
+      const label = document.getElementById("btn-copy-body-label");
+      if (label) {
+        label.textContent = "Message copié !";
+        if (btnFeedbackTimeout) clearTimeout(btnFeedbackTimeout);
+        btnFeedbackTimeout = setTimeout(() => {
+          label.textContent = "Copier le corps du message";
+        }, 2200);
+      }
+    }
+
+    function resetTemplate() {
+      const textarea = document.getElementById("message-template");
+      if (textarea) {
+        textarea.value = DEFAULT_MESSAGE_TEMPLATE;
+        showToast("Modèle de message rétabli.");
+      }
+    }
+
     function renderLoadingPlaceholders() {
       const grid = document.getElementById("fiches-grid-container");
       const dnbGrid = document.getElementById("dnb-grid-container");
@@ -2476,7 +2579,15 @@
       }
     });
     window.addEventListener("DOMContentLoaded", () => {
+      const textarea = document.getElementById("message-template");
+      if (textarea) {
+        textarea.value = DEFAULT_MESSAGE_TEMPLATE;
+      }
       refreshIcons();
       syncData(false);
     });
+
+
+
+
 
